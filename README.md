@@ -4,6 +4,19 @@ This is a LRU(Least Recently Used) Cache implemtation in Go. It is a cache data 
 
 This data structure is implemented using a doubly linked list and a map. It also includes a mutex to prevent unwanted access during write/read operations. When the TTL of a cache entry is reached, the entry is moved to the back/tail of the Doubly linked list. When the capacity of the cache is reached e.g. a cache with a size of 100, the element at the back of the list is removed and the latest entry is set to the front/head of the list.
 
+## How to run
+To run this project:
+
+1.  Clone the repository:
+    ```bash
+    git clone https://github.com/Prodigy00/lru-cache-with-ttl.git
+    ```
+2.  Navigate to the cloned repository directory.
+3.  Run the Go application:
+    ```bash
+    go run .
+    ```
+
 ### LRU Cache Invalidation Example (Capacity = 3)
 
 This example illustrates the state of the LRU cache using a doubly linked list (where the front is Most Recently Used and the back is Least Recently Used) and a hash map.
