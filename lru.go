@@ -121,17 +121,17 @@ func (lru *LRUCache) Get(key string) (value interface{}, expired bool) {
 	if found, ok := lru.cacheMap[key]; ok {
 		item := found.Value.(*Item)
 
+		//treat expired data as cache miss
 		expired := time.Now().After(item.expiry)
 		if expired {
-			lru.list.MoveToBack(found)
-		} else {
-			lru.list.MoveToFront(found)
+			return nil, expired
 		}
 
+		lru.list.MoveToFront(found)
 		return item.value, expired
 	}
 
-	return nil, false
+	return nil, true
 }
 
 // removeElement removes an element of the referenced doubly linked list
