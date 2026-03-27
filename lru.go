@@ -86,7 +86,7 @@ func (lru *LRUCache) Set(key string, value interface{}, ttl time.Duration) bool 
 			lru.printList()
 		}
 
-		return false
+		return true
 	}
 
 	item := &Item{
