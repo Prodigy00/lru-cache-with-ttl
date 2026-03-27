@@ -115,8 +115,8 @@ func (lru *LRUCache) Set(key string, value interface{}, ttl time.Duration) bool 
 // If expired it is moved to the back of the list else it gets
 // moved  to front as the most recently used
 func (lru *LRUCache) Get(key string) (value interface{}, expired bool) {
-	lru.Lock()
-	defer lru.Unlock()
+	lru.RLock()
+	defer lru.RUnlock()
 
 	if found, ok := lru.cacheMap[key]; ok {
 		item := found.Value.(*Item)
